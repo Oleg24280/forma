@@ -1,0 +1,402 @@
+/* Студия керамики «Форма» — стили лендинга */
+
+:root {
+  --bg: #faf5ee;            /* тёплый светлый фон */
+  --bg-alt: #f3eade;
+  --bg-card: #ffffff;
+  --ink: #2e2620;           /* тёплый тёмный текст */
+  --ink-soft: #6f6257;
+  --accent: #b8542f;        /* терракота */
+  --accent-dark: #9a4325;
+  --accent-soft: #f6e3d7;
+  --line: #e6d9c8;
+  --error: #b3261e;
+  --ok: #2e6b3e;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(70, 45, 25, 0.10);
+  --font-head: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container {
+  width: min(1080px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.12;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+h1 em { color: var(--accent); font-style: italic; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.85rem 1.8rem;
+  min-height: 48px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-primary:active { transform: translateY(1px); }
+
+/* ---------- Герой ---------- */
+
+.hero { padding: 3rem 0 2.5rem; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+
+.lead {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  margin: 0 0 1.6rem;
+  max-width: 34rem;
+}
+
+.hero-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.hero-media img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+}
+
+/* ---------- Форматы / карточки ---------- */
+
+.formats { padding: 3rem 0; }
+
+.section-lead {
+  color: var(--ink-soft);
+  max-width: 42rem;
+  margin: 0 0 2rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.4rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body p { margin: 0 0 0.9rem; }
+
+.card-list {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.price {
+  font-family: var(--font-head);
+  font-size: 1.7rem;
+  color: var(--accent-dark);
+  margin-top: auto !important;
+}
+
+.btn-pick {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn-pick:hover { background: var(--accent-soft); }
+
+/* Выбранная карточка */
+.card.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.card.is-selected .btn-pick {
+  background: var(--accent);
+  color: #fff;
+}
+
+.selection-status {
+  margin: 1.2rem 0 0;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* ---------- Галерея ---------- */
+
+.gallery { padding: 3rem 0; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.gallery-grid figure {
+  margin: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.gallery-grid figcaption {
+  padding: 0.9rem 1.1rem 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Форма заявки ---------- */
+
+.request { padding: 3rem 0 4rem; }
+
+.request-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+#request-form {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+}
+
+.field { margin-bottom: 1.2rem; }
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.req { color: var(--accent); }
+
+.field input {
+  width: 100%;
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input.is-invalid { border-color: var(--error); }
+
+.field-error {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}
+
+.form-time-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.3rem;
+}
+
+.form-format {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+  min-height: 1.5em;
+}
+
+.form-format.placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-submit:hover { background: var(--accent-dark); }
+
+.form-status {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.form-status.is-ok {
+  background: #e7f2e9;
+  color: var(--ok);
+  border: 1px solid #bcd8c3;
+}
+
+.form-status.is-error {
+  background: #fbe9e7;
+  color: var(--error);
+  border: 1px solid #eec4bf;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 2.5rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.footer-inner p:first-child { margin-bottom: 0.6rem; }
+
+/* ---------- Узкий экран (360 px и шире) ---------- */
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+
+  .hero { padding-top: 2rem; }
+
+  .hero-inner,
+  .cards,
+  .gallery-grid,
+  .request-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media { order: -1; }
+
+  .hero-media img { aspect-ratio: 4 / 3; }
+
+  .container { width: min(1080px, 100% - 1.75rem); }
+
+  #request-form { padding: 1.2rem; }
+
+  .btn { width: 100%; }
+
+  .hero-text .btn { width: auto; min-width: 70%; }
+}
+
+/* Очень узкий экран — без горизонтального скролла на 360 px */
+@media (max-width: 380px) {
+  h1 { font-size: 1.85rem; }
+  .price { font-size: 1.45rem; }
+}
