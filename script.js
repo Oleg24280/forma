@@ -190,9 +190,9 @@
     var formData = new FormData(form);
 
     // Отправляем через Netlify Forms (fetch)
-    fetch("https://formsubmit.co/opbobrov@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
     body: new URLSearchParams(formData).toString()
 })
     .then(function (response) {
