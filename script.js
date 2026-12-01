@@ -190,11 +190,11 @@
     var formData = new FormData(form);
 
     // Отправляем через Netlify Forms (fetch)
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString()
-    })
+    fetch("https://formsubmit.co/opbobrov@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(formData).toString()
+})
     .then(function (response) {
       if (!response.ok) {
         throw new Error("HTTP " + response.status);
