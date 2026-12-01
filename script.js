@@ -127,7 +127,7 @@
 
   // ---- Проверка по кнопке «Отправить заявку» ----
   form.addEventListener("submit", function (event) {
-    event.preventDefault();
+   // event.preventDefault();
     clearStatus();
 
     var nameValue = nameInput.value.trim();
